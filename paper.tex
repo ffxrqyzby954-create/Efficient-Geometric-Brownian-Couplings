@@ -1,0 +1,151 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title[Efficient geometric Brownian couplings]{Exponential efficiency of geometric Brownian couplings}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\subjclass[2020]{60J65, 60G44, 60G40}
+\keywords{Geometric Brownian motion, synchronous coupling, mirror coupling, first passage, exponential efficiency}
+\begin{document}
+\begin{abstract}
+Consider two geometric Brownian motions whose logarithmic gap has negative drift. Among Brownian drivers adapted to a common filtration, synchronous coupling gives the fastest exponential decay of the meeting-time tail and mirror coupling gives the slowest. This proves the efficiency conjecture of Jacka, Mijatovi\'c and \v Siraj. The estimate is uniform over couplings chosen separately for each horizon. The lower bound follows by removing the drift and comparing the resulting martingale clock to its deterministic upper bound.
+\end{abstract}
+\maketitle
+
+\section{The meeting problem}
+Let $B$ be Brownian motion on a filtered probability space and let $\mathcal V$ consist of all Brownian motions for the same filtration. For $V\in\mathcal V$, let
+\[
+ \mathrm dX_t=X_t(a_1\dd t+\sigma_1\dd B_t),\qquad
+ \mathrm dY^V_t=Y^V_t(a_2\dd t+\sigma_2\dd V_t)
+\]
+with $X_0=x>y=Y^V_0>0$, $\sigma_1,\sigma_2>0$. Put
+\[
+ \tau_V=\inf\{t\ge0:X_t=Y_t^V\},\quad
+ z=\log(x/y),\quad
+ \mu=a_2-a_1+\tfrac12(\sigma_1^2-\sigma_2^2).
+\]
+We assume $\mu>0$. In this regime the relative drift tends to close the initial gap.
+
+Jacka, Mijatovi\'c and \v Siraj \cite[Section 4.2]{JMS} compared the two constant couplings $V=B$ and $V=-B$ at the exponential scale. They asked in Remark 5 whether the better of these two couplings for each objective achieves the optimal exponential rate over $\mathcal V$. The optimization in their definition (23) takes place before passing to large time. A coupling may therefore change with the horizon.
+
+\begin{theorem}\label{thm}
+Let $m=|\sigma_1-\sigma_2|$ and $s=\sigma_1+\sigma_2$. Then
+\begin{align}
+ \lim_{T\to\infty}\frac1T\log\inf_{V\in\mathcal V}\Pp(\tau_V>T)
+ &=\lim_{T\to\infty}\frac1T\log\Pp(\tau_B>T)
+ =-\frac{\mu^2}{2m^2},\label{eq:min}\\
+ \lim_{T\to\infty}\frac1T\log\sup_{V\in\mathcal V}\Pp(\tau_V>T)
+ &=\lim_{T\to\infty}\frac1T\log\Pp(\tau_{-B}>T)
+ =-\frac{\mu^2}{2s^2}.\label{eq:max}
+\end{align}
+For $m=0$ both limits in \eqref{eq:min} are $-\infty$, with $\log0=-\infty$.
+\end{theorem}
+
+In particular the two lower limits in the definition of efficiency are limits. The result concerns the large-time rates. It makes no assertion of optimality at a prescribed finite horizon.
+
+\section{A uniform survival inequality}
+Write $\Phi$ for the standard normal distribution function.
+\begin{lemma}\label{lem}
+Let $M$ be a continuous local martingale starting at zero with
+$\mathrm d\langle M\rangle_t=q_t\dd t$, where $q$ is predictable and $0\le q_t\le b$ almost everywhere for some $b>0$. Fix $z,\mu>0$ and put
+\[
+ A_T=\{z-\mu t+M_t>0\ \text{for all }0\le t\le T\},\qquad
+ p_T=2\Phi(z/\sqrt{bT})-1 .
+\]
+For all $T>0$,
+\begin{equation}\label{eq:up}
+ \Pp(A_T)\le \exp\!\left(-\frac{((\mu T-z)^+)^2}{2bT}\right).
+\end{equation}
+If $q_t\ge a>0$ almost everywhere, then
+\begin{equation}\label{eq:lo}
+ \Pp(A_T)\ge
+ \exp\!\left[-\left(\mu\sqrt{T/(2a)}+\sqrt{\log(1/p_T)}\right)^2\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+On $A_T$ one has $M_T>\mu T-z$. The exponential martingale inequality gives $\E e^{uM_T}\le e^{u^2 bT/2}$ for $u\ge0$. Taking $u=(\mu T-z)^+/(bT)$ proves \eqref{eq:up}.
+
+Suppose now that $q\ge a>0$. Define
+\[
+ H_t=\int_0^t\frac{\mu}{q_u}\dd M_u,\qquad
+ L_t=\exp(H_t-\tfrac12\langle H\rangle_t),\qquad
+ D=\frac{\mu^2T}{2a}.
+\]
+Since $\langle H\rangle_T=\int_0^T\mu^2/q_u\dd u\le2D$, Novikov's criterion applies. Under $\mathrm d\mathbb Q=L_T\dd\Pp$ on $\mathcal F_T$, Girsanov's theorem makes $N_t=M_t-\mu t$ a continuous local martingale up to $T$. Its quadratic variation is bounded by $bT$ on that interval.
+
+The Dambis--Dubins--Schwarz theorem realizes $N_t=W_{\langle N\rangle_t}$ for Brownian motion $W$ under $\mathbb Q$. One can first extend $N$ beyond $T$ by independent Brownian increments on a product space. The event $\{\inf_{u\le bT}W_u>-z\}$ implies $A_T$ regardless of the dependence between $W$ and the clock. The reflection principle therefore gives $\mathbb Q(A_T)\ge p_T$.
+
+For $r>1$ the exponential local martingale of $rH$ is a nonnegative supermartingale, so $\E L_T^r\le e^{r(r-1)D}$. H\"older's inequality gives
+\[
+ p_T\le \E[L_T\ind_{A_T}]
+ \le e^{(r-1)D}\Pp(A_T)^{(r-1)/r}.
+\]
+Consequently $-\log\Pp(A_T)\le rD+\frac{r}{r-1}\log(1/p_T)$. Choosing $r=1+\sqrt{\log(1/p_T)/D}$ gives \eqref{eq:lo}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm}]
+It\^o's formula gives
+$\log(X_t/Y^V_t)=z-\mu t+M_t$ with $M=\sigma_1 B-\sigma_2 V$.
+The Kunita--Watanabe inequality yields a predictable density
+$\mathrm d\langle B,V\rangle_t=\gamma_t\dd t$ with $|\gamma_t|\le1$. Thus
+\[
+ m^2\le q_t=\sigma_1^2+\sigma_2^2-2\sigma_1\sigma_2\gamma_t\le s^2.
+\]
+By continuity $\{\tau_V>T\}=A_T$. As $T\to\infty$, $p_T\sim z\sqrt{2/(\pi bT)}$, hence $\log(1/p_T)=O(\log T)$. In particular for any constant $q_t\equiv v^2>0$ the bounds of Lemma \ref{lem} with $a=b=v^2$ give the rate $-\mu^2/(2v^2)$.
+
+If $m>0$, \eqref{eq:lo} with $a=m^2$, $b=s^2$ holds for every $V$ with precisely the same right side. It bounds the lower limit in \eqref{eq:min} from below by $-\mu^2/(2m^2)$. Synchronous coupling has $q_t=m^2$ and gives the matching upper limit. For $m=0$ it gives the deterministic meeting time $z/\mu$.
+
+For all $m\ge0$, \eqref{eq:up} with $b=s^2$ bounds the upper limit in \eqref{eq:max} by $-\mu^2/(2s^2)$. Mirror coupling has $q_t=s^2$ and gives the matching lower limit.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{JMS} S. D. Jacka, A. Mijatovi\'c and D. \v Siraj,
+\emph{Mirror and synchronous couplings of geometric Brownian motions},
+Stochastic Process. Appl. \textbf{124} (2014), 1055--1069.
+\href{https://arxiv.org/abs/1304.1999v2}{arXiv:1304.1999v2}.
+\end{thebibliography}
+\end{document}
